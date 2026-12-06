@@ -10,7 +10,7 @@
             line-height: 1.6; 
             margin: 0; 
             padding: 0; 
-            background-color: #eef2f5; /* Мягкий фон для контраста */
+            background-color: #eef2f5; 
             color: #333; 
             display: flex; 
             flex-direction: column; 
@@ -33,7 +33,7 @@
         .robot-stage {
             position: relative;
             width: 100%;
-            height: 250px;
+            height: 280px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -41,69 +41,64 @@
             overflow: hidden;
         }
 
-        /* Тень на полу */
         .robot-shadow {
             position: absolute;
-            bottom: 40px;
-            width: 80px;
-            height: 15px;
-            background: rgba(0, 0, 0, 0.2);
+            bottom: 30px;
+            width: 70px;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.15);
             border-radius: 50%;
-            filter: blur(5px);
-            animation: shadow-pulse 3s infinite ease-in-out;
+            filter: blur(4px);
+            animation: shadow-pulse 4s infinite ease-in-out;
         }
 
-        /* Контейнер, который парит */
+        /* Комбинированная анимация парения (вверх-вниз + легкое покачивание) */
         .robot-floater {
             position: relative;
-            animation: float 3s infinite ease-in-out;
+            animation: float 4s infinite ease-in-out;
             z-index: 10;
         }
 
-        /* Свечение вокруг робота */
         .robot-glow {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 120px;
-            height: 120px;
-            background: radial-gradient(circle, rgba(52, 152, 219, 0.3) 0%, rgba(52, 152, 219, 0) 70%);
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.25) 0%, rgba(52, 152, 219, 0) 70%);
             border-radius: 50%;
             z-index: -1;
             animation: glow-pulse 2s infinite alternate;
         }
 
-        /* Анимация парения */
         @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-25px); }
-            100% { transform: translateY(0px); }
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-3deg); }
+            50% { transform: translateY(-25px) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
         }
 
-        /* Анимация тени (становится меньше, когда робот взлетает) */
         @keyframes shadow-pulse {
-            0% { transform: scale(1); opacity: 0.4; }
-            50% { transform: scale(0.6); opacity: 0.1; }
-            100% { transform: scale(1); opacity: 0.4; }
+            0% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(0.5); opacity: 0.05; }
+            100% { transform: scale(1); opacity: 0.3; }
         }
 
-        /* Пульсация свечения */
         @keyframes glow-pulse {
-            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
-            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
         }
 
-        /* Мигание глаз */
         @keyframes blink {
             0%, 96%, 100% { transform: scaleY(1); }
             98% { transform: scaleY(0.1); }
         }
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
 
-        /* Вращение антенны */
         @keyframes spin { 100% { transform: rotate(360deg); } }
-        .robot-antenna { animation: spin 4s linear infinite; transform-origin: 50px 15px; }
+        .robot-antenna { animation: spin 5s linear infinite; transform-origin: 50px 12px; }
     </style>
 </head>
 <body>
@@ -132,14 +127,12 @@
                 <div class="robot-floater">
                     <div class="robot-glow"></div>
                     
-                    <svg width="120" height="120" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <svg width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <!-- Градиент для корпуса -->
                             <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#ecf0f1" />
                                 <stop offset="100%" stop-color="#bdc3c7" />
                             </linearGradient>
-                            <!-- Градиент для "стекла" лица -->
                             <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                                 <stop offset="0%" stop-color="#2c3e50" />
                                 <stop offset="100%" stop-color="#1a252f" />
@@ -148,31 +141,35 @@
 
                         <!-- Антенна -->
                         <g class="robot-antenna">
-                            <line x1="50" y1="25" x2="50" y2="10" stroke="#7f8c8d" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="50" y1="22" x2="50" y2="10" stroke="#7f8c8d" stroke-width="3" stroke-linecap="round"/>
                             <circle cx="50" cy="10" r="4" fill="#e74c3c"/>
                         </g>
 
                         <!-- Голова -->
-                        <rect x="25" y="25" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="25" y="22" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
                         <!-- Экран лица -->
-                        <rect x="30" y="32" width="40" height="22" rx="8" fill="url(#faceGrad)"/>
+                        <rect x="30" y="29" width="40" height="26" rx="8" fill="url(#faceGrad)"/>
                         
-                        <!-- Глаза (светящиеся) -->
+                        <!-- Глаза -->
                         <g class="robot-eye">
-                            <circle cx="42" cy="43" r="4" fill="#3498db" filter="url(#glow)"/>
-                            <circle cx="58" cy="43" r="4" fill="#3498db" filter="url(#glow)"/>
+                            <circle cx="42" cy="40" r="4" fill="#3498db"/>
+                            <circle cx="58" cy="40" r="4" fill="#3498db"/>
                         </g>
                         
-                        <!-- Улыбка -->
-                        <path d="M 42 50 Q 50 54 58 50" fill="none" stroke="#3498db" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Четкая улыбка -->
+                        <path d="M 42 48 Q 50 53 58 48" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
 
                         <!-- Тело -->
-                        <rect x="35" y="70" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="35" y="65" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
-                        <!-- Руки (парят отдельно) -->
-                        <rect x="10" y="60" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 16 72)"/>
-                        <rect x="78" y="60" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(-15 84 72)"/>
+                        <!-- Руки (придвинуты ближе к телу) -->
+                        <rect x="16" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(10 22 67)"/>
+                        <rect x="72" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(-10 78 67)"/>
+
+                        <!-- Ножки -->
+                        <rect x="40" y="85" width="8" height="15" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="52" y="85" width="8" height="15" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                     </svg>
                 </div>
             </div>
