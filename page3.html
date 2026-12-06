@@ -20,28 +20,10 @@
         /* Сцена для робота */
         .robot-stage { position: relative; width: 100%; height: 300px; display: flex; justify-content: center; align-items: center; margin-top: 20px; overflow: hidden; }
         
-        /* Контейнер для робота с анимацией полета по прямоугольнику */
-        .robot-floater { 
-            position: relative; 
-            animation: rect-patrol 16s infinite linear; 
-            z-index: 10; 
-        }
-        
-        /* Тень (пульсирует в центре) */
-        .robot-shadow { 
-            position: absolute; 
-            bottom: 30px; 
-            width: 70px; 
-            height: 12px; 
-            background: rgba(0, 0, 0, 0.1); 
-            border-radius: 50%; 
-            filter: blur(6px); 
-            animation: shadow-pulse 3s infinite ease-in-out; 
-        }
-
+        .robot-floater { position: relative; animation: rect-patrol 16s infinite linear; z-index: 10; }
+        .robot-shadow { position: absolute; bottom: 30px; width: 70px; height: 12px; background: rgba(0, 0, 0, 0.1); border-radius: 50%; filter: blur(6px); animation: shadow-pulse 3s infinite ease-in-out; }
         .robot-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 160px; height: 160px; background: radial-gradient(circle, rgba(230, 126, 34, 0.2) 0%, rgba(230, 126, 34, 0) 70%); border-radius: 50%; z-index: -1; animation: glow-pulse 1s infinite alternate; }
 
-        /* Анимация полета по периметру (прямоугольнику) */
         @keyframes rect-patrol {
             0%   { transform: translate(-250px, -60px) rotate(0deg); }
             25%  { transform: translate(250px, -60px) rotate(0deg); }
@@ -56,12 +38,19 @@
         @keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
         
-        /* Анимация сжатия клешни */
-        @keyframes clamp {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(-20deg); }
+        /* Анимация смыкания и размыкания клешни */
+        @keyframes clamp-top {
+            0%, 100% { transform: rotate(-15deg); }
+            50% { transform: rotate(15deg); }
         }
-        .arm-clamp { transform-origin: 80px 67px; animation: clamp 2s infinite ease-in-out; }
+        @keyframes clamp-bottom {
+            0%, 100% { transform: rotate(15deg); }
+            50% { transform: rotate(-15deg); }
+        }
+        
+        /* Точки вращения для пальцев клешни */
+        .clamp-top { transform-origin: 80px 67px; animation: clamp-top 1.5s infinite ease-in-out; }
+        .clamp-bottom { transform-origin: 80px 67px; animation: clamp-bottom 1.5s infinite ease-in-out; }
     </style>
 </head>
 <body>
@@ -108,13 +97,19 @@
                         <rect x="20" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 26 67)"/>
                         
                         <!-- Правая рука - КЛЕШНЯ (манипулятор) -->
-                        <g class="arm-clamp">
-                            <!-- Основание руки -->
-                            <rect x="68" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
-                            <!-- Верхняя часть клешни -->
-                            <path d="M 74 80 L 88 75 L 90 80" fill="none" stroke="#34495e" stroke-width="3" stroke-linecap="round"/>
-                            <!-- Нижняя часть клешни -->
-                            <path d="M 74 80 L 88 85 L 90 80" fill="none" stroke="#34495e" stroke-width="3" stroke-linecap="round"/>
+                        <g>
+                            <!-- Основание руки (вертикальная часть) -->
+                            <rect x="68" y="55" width="12" height="20" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                            
+                            <!-- Верхний палец клешни -->
+                            <g class="clamp-top">
+                                <path d="M 74 75 L 86 65 L 92 70" fill="none" stroke="#34495e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                            
+                            <!-- Нижний палец клешни -->
+                            <g class="clamp-bottom">
+                                <path d="M 74 75 L 86 85 L 92 80" fill="none" stroke="#34495e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
                         </g>
 
                         <!-- Ножки -->
