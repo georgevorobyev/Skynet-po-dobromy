@@ -96,13 +96,20 @@
         }
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
 
-        /* Пульсация для антенны (вместо вращения) */
-        @keyframes antenna-glow {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+        /* Анимация машущей руки */
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-35deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-35deg); }
+            100% { transform: rotate(0deg); }
         }
-        .robot-antenna { animation: antenna-glow 2s infinite ease-in-out; }
+        
+        /* Точка вращения руки привязана к плечу (x=70, y=60) */
+        .arm-wave { 
+            transform-origin: 70px 60px; 
+            animation: wave 1.5s infinite ease-in-out; 
+        }
     </style>
 </head>
 <body>
@@ -143,35 +150,37 @@
                             </linearGradient>
                         </defs>
 
-                        <!-- Антенна (статичная, шарик пульсирует) -->
-                        <line x1="50" y1="22" x2="50" y2="10" stroke="#7f8c8d" stroke-width="3" stroke-linecap="round"/>
-                        <circle class="robot-antenna" cx="50" cy="10" r="4" fill="#e74c3c"/>
+                        <!-- Антенны больше нет -->
 
                         <!-- Голова -->
-                        <rect x="25" y="22" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="25" y="20" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
                         <!-- Экран лица -->
-                        <rect x="30" y="29" width="40" height="26" rx="8" fill="url(#faceGrad)"/>
+                        <rect x="30" y="27" width="40" height="26" rx="8" fill="url(#faceGrad)"/>
                         
                         <!-- Глаза -->
                         <g class="robot-eye">
-                            <circle cx="42" cy="40" r="4" fill="#3498db"/>
-                            <circle cx="58" cy="40" r="4" fill="#3498db"/>
+                            <circle cx="42" cy="38" r="4" fill="#3498db"/>
+                            <circle cx="58" cy="38" r="4" fill="#3498db"/>
                         </g>
                         
                         <!-- Улыбка -->
-                        <path d="M 42 48 Q 50 54 58 48" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M 42 46 Q 50 52 58 46" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
 
                         <!-- Тело -->
-                        <rect x="35" y="65" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="35" y="63" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
-                        <!-- Руки (придвинуты к телу) -->
-                        <rect x="18" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(12 24 67)"/>
-                        <rect x="70" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(-12 76 67)"/>
+                        <!-- Левая рука (статичная, прикреплена к телу) -->
+                        <rect x="20" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 26 67)"/>
+                        
+                        <!-- Правая рука (машет, точка вращения у плеча) -->
+                        <g class="arm-wave">
+                            <rect x="68" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        </g>
 
-                        <!-- Ножки (четко отделены от тела) -->
-                        <rect x="39" y="86" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
-                        <rect x="53" y="86" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <!-- Ножки -->
+                        <rect x="39" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="53" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                     </svg>
                 </div>
             </div>
