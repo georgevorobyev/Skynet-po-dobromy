@@ -5,118 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Робототехника - Главная</title>
     <style>
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            line-height: 1.6; 
-            margin: 0; 
-            padding: 0; 
-            background-color: #eef2f5; 
-            color: #333; 
-            display: flex; 
-            flex-direction: column; 
-            min-height: 100vh; 
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #eef2f5; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
         header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #fff; padding: 1.5rem 0; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         header h1 { margin: 0; font-size: 2rem; letter-spacing: 1px; }
-        
         nav { background-color: #2c3e50; text-align: center; padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         nav a { color: #ecf0f1; text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 1.1rem; transition: all 0.3s ease; }
         nav a:hover, nav a.active { color: #3498db; text-shadow: 0 0 8px rgba(52, 152, 219, 0.6); }
-        
         .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; flex: 1; width: 100%; box-sizing: border-box; }
         .card { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
         h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
-        
         footer { text-align: center; padding: 1.5rem; color: #bdc3c7; background-color: #1a252f; margin-top: auto; }
 
-        /* ===== СТИЛИ ДЛЯ ПАРЯЩЕГО РОБОТА ===== */
-        .robot-stage {
-            position: relative;
-            width: 100%;
-            height: 280px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 20px;
-            overflow: hidden;
-        }
+        .robot-stage { position: relative; width: 100%; height: 280px; display: flex; justify-content: center; align-items: center; margin-top: 20px; overflow: hidden; }
+        .robot-shadow { position: absolute; bottom: 30px; width: 70px; height: 12px; background: rgba(0, 0, 0, 0.15); border-radius: 50%; filter: blur(4px); animation: shadow-pulse 4s infinite ease-in-out; }
+        .robot-floater { position: relative; animation: float 4s infinite ease-in-out; z-index: 10; }
+        .robot-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 160px; height: 160px; background: radial-gradient(circle, rgba(52, 152, 219, 0.25) 0%, rgba(52, 152, 219, 0) 70%); border-radius: 50%; z-index: -1; animation: glow-pulse 2s infinite alternate; }
 
-        .robot-shadow {
-            position: absolute;
-            bottom: 30px;
-            width: 70px;
-            height: 12px;
-            background: rgba(0, 0, 0, 0.15);
-            border-radius: 50%;
-            filter: blur(4px);
-            animation: shadow-pulse 4s infinite ease-in-out;
-        }
-
-        .robot-floater {
-            position: relative;
-            animation: float 4s infinite ease-in-out;
-            z-index: 10;
-        }
-
-        .robot-glow {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 160px;
-            height: 160px;
-            background: radial-gradient(circle, rgba(52, 152, 219, 0.25) 0%, rgba(52, 152, 219, 0) 70%);
-            border-radius: 50%;
-            z-index: -1;
-            animation: glow-pulse 2s infinite alternate;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            25% { transform: translateY(-15px) rotate(-3deg); }
-            50% { transform: translateY(-25px) rotate(0deg); }
-            75% { transform: translateY(-15px) rotate(3deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-
-        @keyframes shadow-pulse {
-            0% { transform: scale(1); opacity: 0.3; }
-            50% { transform: scale(0.5); opacity: 0.05; }
-            100% { transform: scale(1); opacity: 0.3; }
-        }
-
-        @keyframes glow-pulse {
-            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
-            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
-        }
-
-        @keyframes blink {
-            0%, 96%, 100% { transform: scaleY(1); }
-            98% { transform: scaleY(0.1); }
-        }
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 25% { transform: translateY(-15px) rotate(-3deg); } 50% { transform: translateY(-25px) rotate(0deg); } 75% { transform: translateY(-15px) rotate(3deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        @keyframes shadow-pulse { 0% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(0.5); opacity: 0.05; } 100% { transform: scale(1); opacity: 0.3; } }
+        @keyframes glow-pulse { 0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; } 100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; } }
+        @keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
-
-        /* Анимация машущей руки */
-        @keyframes wave {
-            0% { transform: rotate(0deg); }
-            25% { transform: rotate(-35deg); }
-            50% { transform: rotate(0deg); }
-            75% { transform: rotate(-35deg); }
-            100% { transform: rotate(0deg); }
-        }
-        
-        /* Точка вращения руки привязана к плечу (x=70, y=60) */
-        .arm-wave { 
-            transform-origin: 70px 60px; 
-            animation: wave 1.5s infinite ease-in-out; 
-        }
+        @keyframes wave { 0% { transform: rotate(0deg); } 25% { transform: rotate(-35deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-35deg); } 100% { transform: rotate(0deg); } }
+        .arm-wave { transform-origin: 70px 60px; animation: wave 1.5s infinite ease-in-out; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Робототехника: характеристики и тенденции</h1>
-    </header>
-    
+    <header><h1>Робототехника: характеристики и тенденции</h1></header>
     <nav id="main-nav">
         <a href="index.html">Главная</a>
         <a href="page1.html">Характеристики</a>
@@ -132,69 +47,33 @@
             <p>Сегодня роботы перестали быть просто фантастикой. Они помогают нам в медицине, промышленности, космосе и даже в быту. Этот сайт посвящен основным характеристикам роботов и главным тенденциям их развития в современном мире.</p>
             <p><strong>Используйте верхнее меню, чтобы перемещаться по разделам и узнать больше.</strong></p>
 
-            <!-- Сцена с роботом -->
             <div class="robot-stage">
                 <div class="robot-shadow"></div>
                 <div class="robot-floater">
                     <div class="robot-glow"></div>
-                    
                     <svg width="140" height="140" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#ecf0f1" />
-                                <stop offset="100%" stop-color="#bdc3c7" />
-                            </linearGradient>
-                            <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#2c3e50" />
-                                <stop offset="100%" stop-color="#1a252f" />
-                            </linearGradient>
+                            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ecf0f1" /><stop offset="100%" stop-color="#bdc3c7" /></linearGradient>
+                            <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2c3e50" /><stop offset="100%" stop-color="#1a252f" /></linearGradient>
                         </defs>
-
-                        <!-- Антенны больше нет -->
-
-                        <!-- Голова -->
                         <rect x="25" y="20" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
-                        
-                        <!-- Экран лица -->
                         <rect x="30" y="27" width="40" height="26" rx="8" fill="url(#faceGrad)"/>
-                        
-                        <!-- Глаза -->
-                        <g class="robot-eye">
-                            <circle cx="42" cy="38" r="4" fill="#3498db"/>
-                            <circle cx="58" cy="38" r="4" fill="#3498db"/>
-                        </g>
-                        
-                        <!-- Улыбка -->
+                        <g class="robot-eye"><circle cx="42" cy="38" r="4" fill="#3498db"/><circle cx="58" cy="38" r="4" fill="#3498db"/></g>
                         <path d="M 42 46 Q 50 52 58 46" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
-
-                        <!-- Тело -->
                         <rect x="35" y="63" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
-                        
-                        <!-- Левая рука (статичная, прикреплена к телу) -->
                         <rect x="20" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 26 67)"/>
-                        
-                        <!-- Правая рука (машет, точка вращения у плеча) -->
-                        <g class="arm-wave">
-                            <rect x="68" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
-                        </g>
-
-                        <!-- Ножки -->
+                        <g class="arm-wave"><rect x="68" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/></g>
                         <rect x="39" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         <rect x="53" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                     </svg>
                 </div>
             </div>
-
         </div>
     </div>
-
     <footer>&copy; 2024 Проект "Робототехника". Все права защищены.</footer>
-    
     <script>
         const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-        document.querySelectorAll('#main-nav a').forEach(link => {
-            if (link.getAttribute('href') === currentPath) link.classList.add('active');
-        });
+        document.querySelectorAll('#main-nav a').forEach(link => { if (link.getAttribute('href') === currentPath) link.classList.add('active'); });
     </script>
 </body>
 </html>
