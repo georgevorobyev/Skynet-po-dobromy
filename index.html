@@ -52,7 +52,6 @@
             animation: shadow-pulse 4s infinite ease-in-out;
         }
 
-        /* Комбинированная анимация парения (вверх-вниз + легкое покачивание) */
         .robot-floater {
             position: relative;
             animation: float 4s infinite ease-in-out;
@@ -97,8 +96,13 @@
         }
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
 
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        .robot-antenna { animation: spin 5s linear infinite; transform-origin: 50px 12px; }
+        /* Пульсация для антенны (вместо вращения) */
+        @keyframes antenna-glow {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .robot-antenna { animation: antenna-glow 2s infinite ease-in-out; }
     </style>
 </head>
 <body>
@@ -139,11 +143,9 @@
                             </linearGradient>
                         </defs>
 
-                        <!-- Антенна -->
-                        <g class="robot-antenna">
-                            <line x1="50" y1="22" x2="50" y2="10" stroke="#7f8c8d" stroke-width="3" stroke-linecap="round"/>
-                            <circle cx="50" cy="10" r="4" fill="#e74c3c"/>
-                        </g>
+                        <!-- Антенна (статичная, шарик пульсирует) -->
+                        <line x1="50" y1="22" x2="50" y2="10" stroke="#7f8c8d" stroke-width="3" stroke-linecap="round"/>
+                        <circle class="robot-antenna" cx="50" cy="10" r="4" fill="#e74c3c"/>
 
                         <!-- Голова -->
                         <rect x="25" y="22" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
@@ -157,19 +159,19 @@
                             <circle cx="58" cy="40" r="4" fill="#3498db"/>
                         </g>
                         
-                        <!-- Четкая улыбка -->
-                        <path d="M 42 48 Q 50 53 58 48" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Улыбка -->
+                        <path d="M 42 48 Q 50 54 58 48" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
 
                         <!-- Тело -->
                         <rect x="35" y="65" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
-                        <!-- Руки (придвинуты ближе к телу) -->
-                        <rect x="16" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(10 22 67)"/>
-                        <rect x="72" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(-10 78 67)"/>
+                        <!-- Руки (придвинуты к телу) -->
+                        <rect x="18" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(12 24 67)"/>
+                        <rect x="70" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(-12 76 67)"/>
 
-                        <!-- Ножки -->
-                        <rect x="40" y="85" width="8" height="15" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
-                        <rect x="52" y="85" width="8" height="15" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <!-- Ножки (четко отделены от тела) -->
+                        <rect x="39" y="86" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                        <rect x="53" y="86" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                     </svg>
                 </div>
             </div>
