@@ -28,8 +28,9 @@
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
         
         @keyframes wave { 0% { transform: rotate(0deg); } 25% { transform: rotate(-30deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-30deg); } 100% { transform: rotate(0deg); } }
-        /* Точку вращения сместили ниже (70px 65px), чтобы рука не отрывалась от плеча */
-        .arm-wave { transform-origin: 70px 65px; animation: wave 1.5s infinite ease-in-out; }
+        
+        /* Точка вращения смещена к плечу (70px 68px) */
+        .arm-wave { transform-origin: 70px 68px; animation: wave 1.5s infinite ease-in-out; }
     </style>
 </head>
 <body>
@@ -64,12 +65,12 @@
                         <path d="M 42 46 Q 50 52 58 46" fill="none" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
                         <rect x="35" y="63" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
-                        <!-- Левая рука (опущена ниже) -->
-                        <rect x="20" y="58" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 26 70)"/>
+                        <!-- Левая рука (статичная) -->
+                        <rect x="20" y="60" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 26 72)"/>
                         
-                        <!-- Правая рука (опущена ниже и машет) -->
+                        <!-- Правая рука (опущена и машет) -->
                         <g class="arm-wave">
-                            <rect x="68" y="58" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                            <rect x="68" y="64" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         </g>
                         
                         <rect x="39" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
