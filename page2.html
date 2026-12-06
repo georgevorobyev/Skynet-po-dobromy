@@ -16,17 +16,46 @@
         h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
         footer { text-align: center; padding: 1.5rem; color: #bdc3c7; background-color: #1a252f; margin-top: auto; }
 
-        .robot-stage { position: relative; width: 100%; height: 280px; display: flex; justify-content: center; align-items: center; margin-top: 20px; overflow: hidden; }
-        .robot-shadow { position: absolute; bottom: 30px; width: 70px; height: 12px; background: rgba(0, 0, 0, 0.15); border-radius: 50%; filter: blur(4px); animation: shadow-pulse 2s infinite ease-in-out; }
-        .robot-floater { position: relative; animation: run-float 2s infinite ease-in-out; z-index: 10; }
-        .robot-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 160px; height: 160px; background: radial-gradient(circle, rgba(46, 204, 113, 0.25) 0%, rgba(46, 204, 113, 0) 70%); border-radius: 50%; z-index: -1; animation: glow-pulse 1s infinite alternate; }
+        /* Сцена для робота */
+        .robot-stage { position: relative; width: 100%; height: 300px; display: flex; justify-content: center; align-items: center; margin-top: 20px; overflow: hidden; }
+        
+        /* Контейнер для робота с анимацией полета по кругу */
+        .robot-floater { 
+            position: relative; 
+            animation: circle-patrol 12s infinite linear; 
+            z-index: 10; 
+        }
+        
+        /* Тень (остается в центре, так как робот летает по кругу) */
+        .robot-shadow { 
+            position: absolute; 
+            bottom: 30px; 
+            width: 70px; 
+            height: 12px; 
+            background: rgba(0, 0, 0, 0.1); 
+            border-radius: 50%; 
+            filter: blur(6px); 
+            animation: shadow-pulse 3s infinite ease-in-out; 
+        }
 
-        /* Анимация наклона вперед для бега */
-        @keyframes run-float { 0% { transform: translateY(0px) rotate(10deg); } 50% { transform: translateY(-15px) rotate(15deg); } 100% { transform: translateY(0px) rotate(10deg); } }
-        @keyframes shadow-pulse { 0% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(0.6); opacity: 0.1; } 100% { transform: scale(1); opacity: 0.3; } }
+        .robot-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 160px; height: 160px; background: radial-gradient(circle, rgba(46, 204, 113, 0.2) 0%, rgba(46, 204, 113, 0) 70%); border-radius: 50%; z-index: -1; animation: glow-pulse 1s infinite alternate; }
+
+        /* Анимация полета по периметру (кругу) */
+        @keyframes circle-patrol {
+            0%   { transform: translate(0px, 0px) rotate(0deg); }
+            12.5% { transform: translate(200px, -60px) rotate(15deg); }
+            25%  { transform: translate(300px, 0px) rotate(0deg); }
+            37.5% { transform: translate(200px, 60px) rotate(-15deg); }
+            50%  { transform: translate(0px, 80px) rotate(0deg); }
+            62.5% { transform: translate(-200px, 60px) rotate(15deg); }
+            75%  { transform: translate(-300px, 0px) rotate(0deg); }
+            87.5% { transform: translate(-200px, -60px) rotate(-15deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        @keyframes shadow-pulse { 0% { transform: scale(1); opacity: 0.2; } 50% { transform: scale(0.8); opacity: 0.1; } 100% { transform: scale(1); opacity: 0.2; } }
         @keyframes glow-pulse { 0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; } 100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; } }
         
-        /* Быстрое моргание */
         @keyframes blink-fast { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
         .robot-eye { animation: blink-fast 2s infinite; transform-origin: center; }
     </style>
@@ -61,7 +90,8 @@
                             <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ecf0f1" /><stop offset="100%" stop-color="#bdc3c7" /></linearGradient>
                             <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2c3e50" /><stop offset="100%" stop-color="#1a252f" /></linearGradient>
                         </defs>
-                        <!-- Наклон всей фигуры для эффекта бега -->
+                        
+                        <!-- Наклон всей фигуры для эффекта движения -->
                         <g transform="rotate(10 50 50)">
                             <rect x="25" y="20" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                             <rect x="30" y="27" width="40" height="26" rx="8" fill="url(#faceGrad)"/>
