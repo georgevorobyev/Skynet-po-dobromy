@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Применение роботов</title>
+    <title>Характеристики роботов</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
         header { background-color: #2c3e50; color: #fff; padding: 1.5rem 0; text-align: center; }
@@ -14,43 +14,48 @@
         .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
         .card { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
         h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
-        footer { text-align: center; padding: 1.5rem; background-color: #2c3e50; margin-top: 2rem; color: #fff; }
+        ul li { margin-bottom: 10px; }
+        footer { text-align: center; padding: 1.5rem; color: #fff; background-color: #2c3e50; margin-top: 2rem; }
     </style>
 </head>
 <body>
     <header>
-        <h1>Сферы применения</h1>
+        <h1>Основные характеристики роботов</h1>
     </header>
     
-    <nav>
+    <nav id="main-nav">
         <a href="index.html">Главная</a>
         <a href="page1.html">Характеристики</a>
         <a href="page2.html">Тенденции</a>
-        <a href="page3.html" class="active">Применение</a>
+        <a href="page3.html">Применение</a>
         <a href="page4.html">Будущее</a>
     </nav>
 
     <div class="container">
         <div class="card">
-            <h2>Где используют роботов сегодня?</h2>
-            <p>Робототехника проникла во многие сферы человеческой жизни:</p>
-            
-            <h3>1. Промышленность</h3>
-            <p>Это самая массовая сфера. Роботы-манипуляторы выполняют сварку, покраску, сборку и упаковку на заводах, работая круглосуточно.</p>
-            
-            <h3>2. Медицина</h3>
-            <p>Хирургические роботы (например, Da Vinci) позволяют проводить сложнейшие операции с минимальным вмешательством. Также используются роботы-сиделки и экзоскелеты для реабилитации.</p>
-            
-            <h3>3. Логистика и склады</h3>
-            <p>Автоматические тележки и дроны перемещают товары по огромным складам и осуществляют доставку "последней мили".</p>
-
-            <h3>4. Быт</h3>
-            <p>Роботы-пылесосы, газонокосилки и умные колонки стали привычными помощниками в наших домах.</p>
+            <h2>Из чего состоят и что умеют роботы?</h2>
+            <p>Все роботы, независимо от их формы и назначения, обладают рядом ключевых характеристик:</p>
+            <ul>
+                <li><strong>Сенсоры (датчики):</strong> Это "органы чувств" робота. Они позволяют ему воспринимать окружающий мир (камеры, лидары, датчики температуры, давления, расстояния).</li>
+                <li><strong>Манипуляторы:</strong> Механические "руки", которые позволяют роботу взаимодействовать с предметами (захватывать, перемещать, сваривать).</li>
+                <li><strong>Приводы (двигатели):</strong> "Мышцы" робота, которые обеспечивают движение. Бывают электрическими, гидравлическими и пневматическими.</li>
+                <li><strong>Система управления:</strong> "Мозг" робота. Это компьютер, который обрабатывает данные с датчиков и отдает команды приводам.</li>
+                <li><strong>Степени свободы:</strong> Количество независимых движений, которые может совершать робот (например, поворот, наклон, сгибание).</li>
+            </ul>
         </div>
     </div>
 
     <footer>
         &copy; 2024 Проект "Робототехника".
     </footer>
+
+    <script>
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#main-nav a').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    </script>
 </body>
 </html>
