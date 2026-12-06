@@ -44,7 +44,6 @@
     </footer>
 
     <script>
-        // Этот скрипт автоматически подсвечивает нужный пункт меню
         const currentPath = window.location.pathname.split('/').pop() || 'index.html';
         document.querySelectorAll('#main-nav a').forEach(link => {
             if (link.getAttribute('href') === currentPath) {
