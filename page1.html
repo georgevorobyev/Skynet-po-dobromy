@@ -23,9 +23,9 @@
         <h1>Основные характеристики роботов</h1>
     </header>
     
-    <nav>
+    <nav id="main-nav">
         <a href="index.html">Главная</a>
-        <a href="page1.html" class="active">Характеристики</a>
+        <a href="page1.html">Характеристики</a>
         <a href="page2.html">Тенденции</a>
         <a href="page3.html">Применение</a>
         <a href="page4.html">Будущее</a>
@@ -48,5 +48,14 @@
     <footer>
         &copy; 2024 Проект "Робототехника".
     </footer>
+
+    <script>
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#main-nav a').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    </script>
 </body>
 </html>
