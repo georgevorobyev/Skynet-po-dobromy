@@ -17,17 +17,50 @@
         ul li { margin-bottom: 10px; }
         footer { text-align: center; padding: 1.5rem; color: #bdc3c7; background-color: #1a252f; margin-top: auto; }
 
+        /* Сцена для робота */
         .robot-stage { position: relative; width: 100%; height: 280px; display: flex; justify-content: center; align-items: center; margin-top: 20px; overflow: hidden; }
-        .robot-shadow { position: absolute; bottom: 30px; width: 70px; height: 12px; background: rgba(0, 0, 0, 0.15); border-radius: 50%; filter: blur(4px); animation: shadow-pulse 4s infinite ease-in-out; }
-        .robot-floater { position: relative; animation: float 4s infinite ease-in-out; z-index: 10; }
+        
+        /* Тень теперь тоже движется вместе с роботом */
+        .robot-shadow { 
+            position: absolute; 
+            bottom: 30px; 
+            width: 70px; 
+            height: 12px; 
+            background: rgba(0, 0, 0, 0.15); 
+            border-radius: 50%; 
+            filter: blur(4px); 
+            animation: shadow-patrol 10s infinite ease-in-out; 
+        }
+        
+        /* Контейнер, который летает влево-вправо */
+        .robot-floater { 
+            position: relative; 
+            animation: patrol 10s infinite ease-in-out; 
+            z-index: 10; 
+        }
+        
         .robot-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 160px; height: 160px; background: radial-gradient(circle, rgba(241, 196, 15, 0.25) 0%, rgba(241, 196, 15, 0) 70%); border-radius: 50%; z-index: -1; animation: glow-pulse 2s infinite alternate; }
 
-        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 25% { transform: translateY(-15px) rotate(-3deg); } 50% { transform: translateY(-25px) rotate(0deg); } 75% { transform: translateY(-15px) rotate(3deg); } 100% { transform: translateY(0px) rotate(0deg); } }
-        @keyframes shadow-pulse { 0% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(0.5); opacity: 0.05; } 100% { transform: scale(1); opacity: 0.3; } }
+        /* Анимация полета от края до края (влево-вправо) */
+        @keyframes patrol {
+            0% { transform: translateX(-250px); }
+            50% { transform: translateX(250px); }
+            100% { transform: translateX(-250px); }
+        }
+
+        /* Тень ползет по полу синхронно с роботом */
+        @keyframes shadow-patrol {
+            0% { transform: translateX(-250px) scale(1); opacity: 0.3; }
+            50% { transform: translateX(250px) scale(1); opacity: 0.3; }
+            100% { transform: translateX(-250px) scale(1); opacity: 0.3; }
+        }
+
         @keyframes glow-pulse { 0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; } 100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; } }
+        
         @keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
         .robot-eye { animation: blink 4s infinite; transform-origin: center; }
         
+        /* Вращение шестеренки */
         @keyframes spin { 100% { transform: rotate(360deg); } }
         .gear-spin { transform-origin: 50px 73px; animation: spin 4s linear infinite; }
     </style>
@@ -63,25 +96,29 @@
                             <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ecf0f1" /><stop offset="100%" stop-color="#bdc3c7" /></linearGradient>
                             <linearGradient id="faceGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2c3e50" /><stop offset="100%" stop-color="#1a252f" /></linearGradient>
                         </defs>
+                        
+                        <!-- Тело и голова -->
                         <rect x="25" y="20" width="50" height="40" rx="15" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         <rect x="30" y="27" width="40" height="26" rx="8" fill="url(#faceGrad)"/>
                         <g class="robot-eye"><circle cx="42" cy="38" r="4" fill="#f1c40f"/><circle cx="58" cy="38" r="4" fill="#f1c40f"/></g>
                         <path d="M 42 46 Q 50 52 58 46" fill="none" stroke="#f1c40f" stroke-width="2.5" stroke-linecap="round"/>
                         <rect x="35" y="63" width="30" height="20" rx="8" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         
-                        <!-- Крутящаяся шестеренка на груди -->
+                        <!-- Шестеренка -->
                         <g class="gear-spin">
                             <circle cx="50" cy="73" r="6" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="4,3"/>
                             <circle cx="50" cy="73" r="2" fill="#e67e22"/>
                         </g>
 
+                        <!-- Руки -->
                         <rect x="20" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3" transform="rotate(15 26 67)"/>
-                        <!-- Правая рука с гаечным ключом -->
                         <g transform="rotate(-15 74 67)">
                             <rect x="68" y="55" width="12" height="25" rx="6" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
+                            <!-- Гаечный ключ -->
                             <rect x="66" y="78" width="16" height="6" rx="2" fill="#7f8c8d" stroke="#34495e" stroke-width="2"/>
                         </g>
                         
+                        <!-- Ножки -->
                         <rect x="39" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                         <rect x="53" y="84" width="8" height="12" rx="4" fill="url(#bodyGrad)" stroke="#34495e" stroke-width="3"/>
                     </svg>
