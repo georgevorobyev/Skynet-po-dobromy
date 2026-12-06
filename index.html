@@ -22,8 +22,8 @@
         <h1>Робототехника: характеристики и тенденции развития</h1>
     </header>
     
-    <nav>
-        <a href="index.html" class="active">Главная</a>
+    <nav id="main-nav">
+        <a href="index.html">Главная</a>
         <a href="page1.html">Характеристики</a>
         <a href="page2.html">Тенденции</a>
         <a href="page3.html">Применение</a>
@@ -42,5 +42,15 @@
     <footer>
         &copy; 2024 Проект "Робототехника". Все права защищены.
     </footer>
+
+    <script>
+        // Этот скрипт автоматически подсвечивает нужный пункт меню
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('#main-nav a').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    </script>
 </body>
 </html>
